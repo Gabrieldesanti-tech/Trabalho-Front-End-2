@@ -3,213 +3,528 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CineMax - Seu portal de filmes</title>
+  <title>1411 Store - Moda urbana futurista</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --bg-primary: #0d0d0f;
+      --bg-secondary: #15151a;
+      --accent: #7b5cff;
+      --accent-soft: rgba(123, 92, 255, 0.15);
+      --text-primary: #f5f4ff;
+      --text-secondary: #cfcfe2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
       padding: 0;
-      background: #111;
-      color: rgb(248, 247, 249);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
     }
+
+    a {
+      color: inherit;
+    }
+
     header {
-      background: #222;
-      padding: 15px;
+      background: rgba(13, 13, 15, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(123, 92, 255, 0.2);
+      padding: 18px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    header h1 {
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand h1 {
       margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
     nav ul {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
-      gap: 15px;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-    }
-    form input[type="text"] {
-      padding: 5px;
-    }
-    .btn {
-      background-color: #0afd06;
-      border: none;
-      padding: 10px 20px;
-      color: white;
-      font-size: 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    .btn:hover {
-      background-color: #023d25;
-    }
-    .btn-secondary {
-      background-color: rgba(109, 109, 110, 0.7);
-    }
-    .btn-secondary:hover {
-      background-color: rgba(109, 109, 110, 1);
-    }
-    main {
-      padding: 20px;
-    }
-    .section {
-      margin-top: 30px;
-    }
-    .movies {
-      display: flex;
       gap: 20px;
-      flex-wrap: nowrap; 
-      overflow-x: auto; 
-      padding-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .movie-card {
-      background: #222;
-      padding: 10px;
-      border-radius: 8px;
-      text-align: center;
-      width: 200px;
-      flex: 0 0 auto; 
-      transition: transform 0.3s;
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
     }
-    .movie-card:hover {
-      transform: scale(1.05);
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
     }
-    .movie-card img {
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    nav a:hover::after {
       width: 100%;
-      height: auto;
-      border-radius: 6px;
     }
+
+    form {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+    }
+
+    form input[type="text"] {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 6px 10px;
+      min-width: 180px;
+    }
+
+    form input[type="text"]::placeholder {
+      color: rgba(207, 207, 226, 0.7);
+    }
+
+    form input[type="text"]:focus {
+      outline: none;
+    }
+
+    .btn {
+      background: var(--accent);
+      border: none;
+      padding: 10px 24px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(123, 92, 255, 0.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(245, 244, 255, 0.4);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 244, 255, 0.08);
+      box-shadow: none;
+    }
+
+    .btn-small {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    main {
+      padding: 40px 32px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-top: 32px;
+      background: linear-gradient(115deg, rgba(11, 11, 14, 0.8), rgba(27, 26, 37, 0.85)),
+        url('imagem-camisas.jpg') center/cover no-repeat;
+      border-radius: 28px;
+      padding: 90px 60px;
+      display: flex;
+      align-items: center;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(123, 92, 255, 0.4), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 480px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin: 16px 0 12px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .hero .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      margin-top: 72px;
+      background: rgba(21, 21, 26, 0.55);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    }
+
+    .section h3 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .section p {
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .product-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-secondary);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(123, 92, 255, 0.08);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 45px rgba(123, 92, 255, 0.25);
+      border-color: rgba(123, 92, 255, 0.35);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .product-card h4 {
+      margin: 8px 0 0;
+      font-size: 1.1rem;
+    }
+
+    .product-card .price {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #c8c5ff;
+    }
+
+    .product-card .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 16px;
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .feature-list li {
+      background: rgba(26, 26, 31, 0.8);
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid rgba(123, 92, 255, 0.15);
+      color: var(--text-secondary);
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+      color: var(--text-secondary);
+    }
+
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
     footer {
       text-align: center;
-      padding: 15px;
-      background: #222;
-      margin-top: 20px;
+      padding: 28px;
+      background: rgba(13, 13, 15, 0.9);
+      border-top: 1px solid rgba(123, 92, 255, 0.2);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        justify-content: flex-start;
+      }
+
+      form {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+      }
+
+      form input[type="text"] {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 70px 36px;
+      }
+
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+
+      .section {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      header {
+        padding: 16px 20px;
+      }
+
+      nav ul {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero {
+        margin-top: 24px;
+        padding: 60px 24px;
+      }
+
+      .hero h2 {
+        font-size: 1.9rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Site de filmes 🎥</h1>
+  <header id="home">
+    <div class="brand">
+      <h1>1411 Store</h1>
+      <span>Moda urbana futurista</span>
+    </div>
     <nav>
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Filmes</a></li>
-        <li><a href="#">Séries</a></li>
-        <li><a href="#">Categorias</a></li>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <form action="">
-      <input type="text" id="busca" placeholder="Buscar filmes...">
-      <input type="button" id="btnBusca" value="Pesquisar">
+    <form id="search-form" action="#">
+      <input type="text" id="busca" placeholder="Buscar produtos...">
+      <button type="button" class="btn btn-small" id="btnBusca">Pesquisar</button>
     </form>
   </header>
 
   <main>
     <section class="hero">
-      <h2>Filme em destaque</h2>
-      <p>O lançamento mais esperado do ano está disponível</p>
-      <div class="buttons">
-        <button class="btn">Assistir</button>
-        <button class="btn btn-secondary">+ Minha lista</button>
-      </div>
-    </section>
-
-    <section class="section">
-      <h3>Filmes Populares</h3>
-      <div class="movies">
-        <div class="movie-card">
-          <img src="a-cabana-1.webp" alt="A cabana">
-          <div class="info">
-            <h4>A Cabana</h4>
-            <button class="btn">Assistir</button>
-            <button class="btn btn-secondary add-list">+ Minha lista</button>
-          </div>
-        </div>
-        <div class="movie-card">
-          <img src="michael-keaton-beetlejuice-poster-mulyfu2j742yankt.jpg" alt="Beetlejuice">
-          <div class="info">
-            <h4>Beetlejuice</h4>
-            <button class="btn">Assistir</button>
-            <button class="btn btn-secondary add-list">+ Minha lista</button>
-          </div>
+      <div class="hero-content">
+        <span class="badge">Coleção 2025</span>
+        <h2>Garanta já sua peça</h2>
+        <p>Vista o futuro com modelagens ousadas, tecidos tecnológicos e acabamentos exclusivos pensados para quem vive à frente do tempo.</p>
+        <div class="buttons">
+          <a class="btn" href="#produtos">Ver lançamentos</a>
+          <a class="btn btn-secondary" href="#colecoes">Coleções futuristas</a>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h3>Séries em Alta</h3>
-      <div class="movies">
-        <div class="movie-card">
-          <img src="R.jpeg" alt="O homem do saco">
-          <div class="info">
-            <h4>O Homem do Saco</h4>
-            <button class="btn">Assistir</button>
-            <button class="btn btn-secondary add-list">+ Minha lista</button>
-          </div>
-        </div>
+    <section class="section" id="sobre">
+      <h3>Sobre a 1411</h3>
+      <p>A 1411 Store nasceu nas ruas e se inspira na energia das grandes metrópoles para criar peças com identidade própria. Cada coleção combina estilo urbano com tecnologia de ponta para entregar conforto, durabilidade e um visual que não passa despercebido.</p>
+      <p>Nossos designers exploram materiais sustentáveis e processos inteligentes para garantir que cada lançamento traduza inovação em cada costura.</p>
+    </section>
+
+    <section class="section" id="produtos">
+      <h3>Destaques da coleção</h3>
+      <p>Seleção de peças exclusivas com tiragem limitada. Adicione suas preferidas à sacola e garanta já a sua!</p>
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Camiseta holográfica com detalhes futuristas">
+          <h4>Camiseta Holográfica Aurora</h4>
+          <p class="price">R$ 249,90</p>
+          <button class="btn add-cart" type="button">Adicionar à sacola</button>
+        </article>
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80" alt="Jaqueta bomber preta com acabamento tecnológico">
+          <h4>Jaqueta Neural Stealth</h4>
+          <p class="price">R$ 489,90</p>
+          <button class="btn add-cart" type="button">Adicionar à sacola</button>
+        </article>
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1528701800489-20be3c6c1f88?auto=format&fit=crop&w=600&q=80" alt="Calça cargo grafite com bolsos utilitários">
+          <h4>Calça Cargo Spectrum</h4>
+          <p class="price">R$ 329,90</p>
+          <button class="btn add-cart" type="button">Adicionar à sacola</button>
+        </article>
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=600&q=80" alt="Tênis branco com detalhes em neon">
+          <h4>Tênis Pulse Neon</h4>
+          <p class="price">R$ 599,90</p>
+          <button class="btn add-cart" type="button">Adicionar à sacola</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="colecoes">
+      <h3>Coleções futuristas</h3>
+      <p>Explore cápsulas temáticas criadas para diferentes momentos da sua rotina — todas com assinatura inconfundível 1411.</p>
+      <ul class="feature-list">
+        <li>
+          <strong>Neon Pulse</strong><br>
+          Tecidos respiráveis com detalhes refletivos e recortes geométricos, perfeitos para noites na cidade.
+        </li>
+        <li>
+          <strong>Chromatic Core</strong><br>
+          Minimalismo com cores vibrantes e silhuetas precisas para quem busca um visual afiado todos os dias.
+        </li>
+        <li>
+          <strong>Gravity Lounge</strong><br>
+          Conforto premium aliado à tecnologia antimicrobiana em conjuntos versáteis para viagens e home office.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="contato">
+      <h3>Contato</h3>
+      <p>Quer saber mais sobre lançamentos, pré-vendas ou parcerias? Fale com a nossa equipe e receba atendimento personalizado.</p>
+      <div class="contact-info">
+        <span>E-mail: <a href="mailto:contato@1411store.com">contato@1411store.com</a></span>
+        <span>WhatsApp: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">(11) 99999-9999</a></span>
+        <span>Endereço do showroom: Rua do Futuro, 1411 - São Paulo, SP</span>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2025 - Site de Filmes. Todos os direitos reservados.</p>
+    <p>&copy; 2025 1411 Store. Todos os direitos reservados.</p>
   </footer>
 
   <script>
-    
-    const botoesLista = document.querySelectorAll(".add-list");
-    botoesLista.forEach(botao => {
-      botao.addEventListener("click", () => {
-        alert("Filme adicionado à sua lista! 🎬");
-      });
-    });
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("busca");
+    const searchButton = document.getElementById("btnBusca");
+    const productCards = document.querySelectorAll(".product-card");
 
-    
-    document.getElementById("btnBusca").addEventListener("click", () => {
-      const termo = document.getElementById("busca").value.toLowerCase();
-      const filmes = document.querySelectorAll(".movie-card h4");
+    function filtrarProdutos() {
+      const termo = searchInput.value.trim().toLowerCase();
 
-      filmes.forEach(filme => {
-        const card = filme.closest(".movie-card");
-        if (filme.textContent.toLowerCase().includes(termo) || termo === "") {
-          card.style.display = "block";
+      productCards.forEach(card => {
+        const titulo = card.querySelector("h4").textContent.toLowerCase();
+        if (termo === "" || titulo.includes(termo)) {
+          card.style.display = "";
         } else {
           card.style.display = "none";
         }
       });
-    });
-  
- 
-  const botoesAssistir = document.querySelectorAll(".movie-card .btn:not(.btn-secondary)");
-  botoesAssistir.forEach(botao => {
-    botao.addEventListener("click", () => {
-      const titulo = botao.closest(".movie-card").querySelector("h4").textContent;
-      alert("Você clicou em Assistir: " + titulo + " 🎥");
-    });
-  });
+    }
 
-  
-  document.getElementById("btnBusca").addEventListener("click", () => {
-    const termo = document.getElementById("busca").value.toLowerCase();
-    const filmes = document.querySelectorAll(".movie-card h4");
+    searchButton.addEventListener("click", filtrarProdutos);
 
-    filmes.forEach(filme => {
-      const card = filme.closest(".movie-card");
-      if (filme.textContent.toLowerCase().includes(termo) || termo === "") {
-        card.style.display = "block";
-      } else {
-        card.style.display = "none";
-      }
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      filtrarProdutos();
     });
-  });
-</script>
 
+    searchInput.addEventListener("input", filtrarProdutos);
+
+    const botoesSacola = document.querySelectorAll(".add-cart");
+    botoesSacola.forEach(botao => {
+      botao.addEventListener("click", () => {
+        const tituloProduto = botao.closest(".product-card").querySelector("h4").textContent;
+        alert(`${tituloProduto} foi adicionado à sua sacola! 🛍️`);
+      });
+    });
+  </script>
 </body>
 </html>
